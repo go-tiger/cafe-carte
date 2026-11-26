@@ -226,9 +226,22 @@ function CoversBody() {
       {covers.status === 'ready' && (
         <>
           {!current && (
-            <p className='mt-10 text-sm text-text-muted'>
-              {ofKind.length === 0 ? '아직 등록된 영상이 없어요.' : '이 채널에는 아직 영상이 없어요.'}
-            </p>
+            <div className='mt-10 flex flex-wrap items-center gap-3 text-sm text-text-muted'>
+              <p>{ofKind.length === 0 ? '아직 등록된 영상이 없어요.' : '이 채널에는 아직 영상이 없어요.'}</p>
+              {ofKind.length > 0 && (
+                <button
+                  type='button'
+                  onClick={() => {
+                    setFilter('all');
+                    clearCover();
+                    syncListUrl(kind, 'all');
+                  }}
+                  className='inline-flex min-h-10 items-center gap-1 rounded-full border border-border bg-surface px-4 font-bold text-text transition-colors hover:border-accent hover:text-accent'
+                >
+                  전체 {ofKind.length}개 보기
+                </button>
+              )}
+            </div>
           )}
 
           {current && kind === 'cover' && (
