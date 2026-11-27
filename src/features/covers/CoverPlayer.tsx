@@ -94,7 +94,7 @@ export function CoverPlayer({ video, member, autoplay, position, controls, overl
             referrerPolicy='strict-origin-when-cross-origin'
             allowFullScreen
             onLoad={subscribe}
-            className='relative size-full'
+            className='relative size-full scheme-light'
           />
           {overlay}
         </div>
