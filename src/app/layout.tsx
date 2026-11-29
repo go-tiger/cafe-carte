@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Playfair_Display } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/shared/providers';
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  alternates: { canonical: './' },
   icons: { icon: asset('/logo.png') },
   openGraph: {
     ...SITE_OPEN_GRAPH,
@@ -23,6 +24,13 @@ export const metadata: Metadata = {
     images: [{ url: '/og/site.png', width: OG_SIZE.width, height: OG_SIZE.height, alt: SITE_NAME }],
   },
   twitter: { card: 'summary_large_image' },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fdf9f3' },
+    { media: '(prefers-color-scheme: dark)', color: '#17151a' },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
